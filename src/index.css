@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/fonts/dm-sans/DMSans-VariableFont_opsz,wght.ttf")
+    format("truetype");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf")
+    format("truetype");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf")
+    format("truetype");
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./assets/fonts/dm-mono/DMMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./assets/fonts/dm-mono/DMMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  background: hsl(40, 60%, 98%);
+  color: hsl(33, 15%, 15%);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: hsl(40, 60%, 98%);
+  scrollbar-width: none;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(
+      circle at 55% 33%,
+      hsla(45, 100%, 74%, 0.14),
+      transparent 24rem
+    ),
+    hsl(40, 60%, 98%);
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 36;
+}
+
+.font-display-italic {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 36;
+}
+
+.font-mono-brand {
+  font-family: "DM Mono", "Courier New", monospace;
+}
+
+.receipt-paper {
+  background:
+    linear-gradient(180deg, hsla(0, 0%, 100%, 0.96), hsla(35, 60%, 96%, 0.9)),
+    hsl(0, 0%, 100%);
+}
+
+.host-card {
+  transform-origin: center;
+}
+
+.receipt-card-desktop {
+  transform: translate(-112px, -14px) rotate(4deg);
+}
+
+.host-card-desktop {
+  transform: translate(72px, -14px) rotate(-4deg);
+}
+
+.booking-stage-desktop:hover .receipt-card-desktop {
+  transform: rotate(-3.6deg);
+}
+
+.booking-stage-desktop:hover .host-card-desktop {
+  transform: rotate(3.6deg);
+}
+
+.booking-stage-desktop:hover .fan-sun {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  button,
+  .booking-stage-desktop > :not(.receipt-card-desktop) {
+    display: none !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .receipt-card-desktop {
+    position: static !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+}
